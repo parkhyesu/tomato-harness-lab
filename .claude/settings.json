@@ -1,0 +1,21 @@
+
+{
+    "permission": {
+        "allow": ["Bash(git add *)"],
+        "ask": ["Bash(git push *)"],
+        "deny": ["Read(./.env)"]
+    },
+    "hooks": {
+        "PreToolUse": [
+            {
+                "matcher": "Edit|Write|MultiEdit",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/protect-measure.sh\""
+                    }
+                ]
+            }
+        ]
+    }
+}
